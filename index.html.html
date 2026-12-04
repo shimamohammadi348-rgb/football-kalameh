@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>فوتبال کلمه‌ها</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{--pw:clamp(84px,21vw,108px);--bw:clamp(76px,20vw,100px);margin:0;height:100%;overflow:hidden;font-family:Tahoma,"Vazirmatn",Arial,sans-serif}
+body{background:repeating-linear-gradient(0deg,#3fae49 0 60px,#37a042 60px 120px);color:#fff}
+#sky{position:absolute;top:0;left:0;right:0;height:19%;background:linear-gradient(#1c2a31,#4a6572);border-bottom:6px solid #fff;overflow:hidden}
+#crowd{position:absolute;inset:4px 0 0;display:flex;flex-direction:column;justify-content:space-around}
+.row{display:flex;justify-content:space-around;align-items:flex-end}
+.p{display:flex;flex-direction:column;align-items:center;animation:jp 1.6s ease-in-out infinite}
+.p i{width:10px;height:10px;border-radius:50%;display:block}
+.p b{width:14px;height:8px;border-radius:9px 9px 0 0;display:block}
+@keyframes jp{50%{transform:translateY(-4px)}}
+@keyframes jp2{50%{transform:translateY(-12px)}}
+body.cheer .p{animation:jp2 .35s ease-in-out infinite}
+#lines{position:absolute;left:0;right:0;top:19%;bottom:0;pointer-events:none}
+#lines:before{content:"";position:absolute;left:50%;bottom:-60px;width:200px;height:200px;margin-left:-100px;border:5px solid rgba(255,255,255,.5);border-radius:50%}
+#hud{position:absolute;top:6px;left:0;right:0;display:flex;justify-content:space-between;padding:0 12px;z-index:5;font-size:clamp(14px,4vw,20px);font-weight:bold}
+#hud span{background:#ff9800;border-radius:20px;padding:4px 14px;box-shadow:0 3px 0 #b36b00}
+.screen{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(20,110,40,.93)}
+.hidden{display:none!important}
+h1{font-size:clamp(28px,8vw,48px);margin:6px 0;text-shadow:0 3px 0 #0006}
+input{font-size:24px;padding:12px;border-radius:16px;border:4px solid #ffeb3b;text-align:center;width:80%;max-width:320px;font-family:inherit}
+button{font-family:inherit;font-size:26px;font-weight:bold;background:#ffeb3b;color:#c2185b;border:0;border-radius:30px;padding:12px 38px;margin-top:18px;box-shadow:0 6px 0 #b8a400;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 #b8a400}
+#goals{position:absolute;top:calc(19% + 6px);left:0;right:0;display:flex;justify-content:space-between;padding:0 4px;z-index:3}
+.goal{width:41%;height:clamp(78px,15vh,115px);border:6px solid #fff;border-bottom:0;border-radius:10px 10px 0 0;background:repeating-linear-gradient(45deg,#ffffff55 0 4px,#0000 4px 12px),#0003;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;position:relative}
+.goal .w{background:#fff;color:#1b5e20;font-size:clamp(22px,7vw,34px);font-weight:bold;padding:1px 10px;border-radius:14px;margin-bottom:10px;box-shadow:0 3px 0 #0004}
+.goal.pulse{animation:pl 1.4s infinite}
+@keyframes pl{50%{transform:scale(1.04)}}
+#ballWrap{position:absolute;left:50%;bottom:calc(1% + var(--pw)*1.4);width:var(--bw);height:var(--bw);margin-left:calc(var(--bw)/-2);z-index:6}
+#ball{position:absolute;inset:0;transition:transform .8s cubic-bezier(.3,.7,.4,1);filter:drop-shadow(0 8px 4px #0006)}
+#bs{position:absolute;inset:0;width:100%;height:100%}
+.bi{position:absolute;left:14%;top:14%;width:72%;height:72%;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #222;display:flex;align-items:center;justify-content:center;font-size:clamp(34px,9.5vw,52px)}
+.bi svg{width:88%;height:88%}
+#player{position:absolute;left:50%;bottom:1%;width:var(--pw);margin-left:calc(var(--pw)/-2);z-index:4}
+#msg{position:absolute;left:0;right:0;top:48%;text-align:center;font-size:clamp(26px,8vw,44px);font-weight:bold;z-index:15;pointer-events:none;text-shadow:0 3px 0 #0007}
+#flash{position:absolute;inset:0;background:red;opacity:0;z-index:12;pointer-events:none}
+#flash.on{animation:fl .25s 4}
+@keyframes fl{0%,100%{opacity:0}50%{opacity:.55}}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.conf{position:absolute;top:-20px;z-index:14;font-size:26px;animation:fall 2.4s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#trophy{font-size:clamp(90px,28vw,150px);animation:bn 1s infinite}
+@keyframes bn{50%{transform:translateY(-14px) scale(1.08)}}
+.big{font-size:clamp(22px,6vw,32px);margin:8px 0}
+#guide{direction:ltr;position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;transition:opacity .3s}
+#guide line{stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-dasharray:1 15;animation:dash .8s linear infinite;filter:drop-shadow(0 1px 1px #0008)}
+@keyframes dash{to{stroke-dashoffset:-16}}
+#guide.dim{opacity:.3}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(1% + var(--pw)*1.4 + var(--bw) + 8px);z-index:7;background:#c2185b;color:#fff;font-weight:bold;font-size:clamp(14px,4vw,19px);padding:4px 16px;border-radius:20px;white-space:nowrap;animation:pl 1.2s infinite;pointer-events:none}
+#ballWrap{touch-action:none;cursor:grab}
+</style>
+</head>
+<body>
+<div id="sky"><div id="crowd"></div></div><div id="lines"></div>
+
+<div id="start" class="screen">
+  <div style="font-size:clamp(16px,4.5vw,24px);font-weight:bold;color:#ffeb3b;background:#c2185b;padding:6px 20px;border-radius:20px;margin-bottom:12px;box-shadow:0 3px 0 #7b0f3a">طراح: شیما محمدی<br>آموزگار پایه اول - دبستان غیردولتی دانش</div>
+  <div style="font-size:48px">⚽🏆</div>
+  <h1>فوتبال کلمه‌ها</h1>
+  <div class="big" style="background:#fff;color:#1b5e20;border-radius:18px;padding:8px 14px;max-width:360px;line-height:1.7;font-size:clamp(17px,4.6vw,24px)">👀 به تصویر روی توپ نگاه کن و کلمه‌ی درست را انتخاب کن.<br>👆 توپ را با انگشتت به دروازه‌ی درست ببر!</div>
+  <div class="big" style="margin-top:12px">اسم قهرمان را بنویس:</div>
+  <input id="name" maxlength="20" placeholder="نام بازیکن">
+  <button id="go">شروع بازی ⚽</button>
+</div>
+
+<div id="half" class="screen hidden">
+  <div style="font-size:70px">🥅</div>
+  <h1 id="halfT"></h1>
+  <div class="big" id="halfS"></div>
+  <button id="halfB">برویم!</button>
+</div>
+
+<div id="end" class="screen hidden">
+  <div id="trophy">🏆</div>
+  <h1 id="endT"></h1>
+  <div class="big" id="endM"></div>
+  <button id="again">دوباره بازی ⚽</button>
+</div>
+
+<div id="hud" class="hidden"><span id="halfL"></span><span id="pName"></span><span id="sc">⭐ ۰</span></div>
+<div id="goals" class="hidden">
+  <div class="goal pulse" id="gL"><div class="w"></div></div>
+  <div class="goal pulse" id="gR"><div class="w"></div></div>
+</div>
+<svg id="guide" class="hidden"><defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" refX="13" refY="13" orient="auto"><polygon points="2,2 24,13 2,24" fill="#ffeb3b" stroke="#c2185b" stroke-width="2" stroke-linejoin="round"/></marker></defs>
+<line id="lnL" marker-end="url(#ar)"/><line id="lnR" marker-end="url(#ar)"/></svg>
+<div id="player" class="hidden">
+<svg viewBox="0 0 140 200"><defs>
+<radialGradient id="sk" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe6c7"/><stop offset="1" stop-color="#e0a070"/></radialGradient>
+<linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset=".6" stop-color="#d32f2f"/><stop offset="1" stop-color="#8e0000"/></linearGradient>
+<linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#4f8bff"/><stop offset="1" stop-color="#0d3c9e"/></linearGradient>
+<linearGradient id="bt" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#666"/><stop offset="1" stop-color="#000"/></linearGradient></defs>
+<ellipse cx="70" cy="192" rx="50" ry="8" fill="#0005"/>
+<rect x="48" y="128" width="17" height="40" rx="8" fill="url(#sk)"/><rect x="75" y="128" width="17" height="40" rx="8" fill="url(#sk)"/>
+<rect x="46" y="148" width="21" height="30" rx="8" fill="#fff"/><rect x="46" y="156" width="21" height="5" fill="#d32f2f"/>
+<rect x="73" y="148" width="21" height="30" rx="8" fill="#fff"/><rect x="73" y="156" width="21" height="5" fill="#d32f2f"/>
+<ellipse cx="54" cy="182" rx="17" ry="9" fill="url(#bt)"/><ellipse cx="88" cy="182" rx="17" ry="9" fill="url(#bt)"/>
+<ellipse cx="50" cy="178" rx="7" ry="2.5" fill="#fff4"/><ellipse cx="84" cy="178" rx="7" ry="2.5" fill="#fff4"/>
+<path d="M44 106h52l7 36h-34l-5-16-5 16h-23z" fill="url(#st)"/>
+<path d="M42 70l-18 30M98 70l18 30" stroke="#e8a878" stroke-width="12" stroke-linecap="round"/>
+<circle cx="24" cy="102" r="8" fill="url(#sk)"/><circle cx="116" cy="102" r="8" fill="url(#sk)"/>
+<rect x="62" y="58" width="16" height="14" fill="#e0a070"/>
+<path d="M40 70q30-14 60 0l6 42h-72z" fill="url(#sh)"/>
+<path d="M40 70l-8 14M100 70l8 14" stroke="#d32f2f" stroke-width="17" stroke-linecap="round"/>
+<text x="70" y="98" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">۱۰</text>
+<ellipse cx="55" cy="82" rx="7" ry="15" fill="#fff3" transform="rotate(15 55 82)"/>
+<circle cx="40" cy="40" r="6" fill="#e8a878"/><circle cx="100" cy="40" r="6" fill="#e8a878"/>
+<circle cx="70" cy="38" r="30" fill="url(#sk)"/>
+<path d="M40 38q-4-32 30-32t30 32q-10-15-30-15t-30 15z" fill="#3e2723"/><path d="M52 14q12-6 24-1" stroke="#8d6e63" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="58" cy="40" rx="7" ry="8.5" fill="#fff"/><ellipse cx="82" cy="40" rx="7" ry="8.5" fill="#fff"/>
+<circle cx="59" cy="41" r="4.5" fill="#2b1b12"/><circle cx="83" cy="41" r="4.5" fill="#2b1b12"/><circle cx="60.5" cy="39" r="1.6" fill="#fff"/><circle cx="84.5" cy="39" r="1.6" fill="#fff"/>
+<path d="M50 28q8-5 16 0M74 28q8-5 16 0" stroke="#3e2723" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M58 54q12 12 24 0z" fill="#8e0000"/><path d="M63 57q7 4 14 0" stroke="#ff8a80" stroke-width="3" fill="none"/>
+<circle cx="48" cy="50" r="5" fill="#ff8a80" opacity=".5"/><circle cx="92" cy="50" r="5" fill="#ff8a80" opacity=".5"/>
+<ellipse cx="55" cy="24" rx="8" ry="4" fill="#fff4"/></svg>
+</div>
+<div id="ballWrap" class="hidden"><div id="ball"><svg id="bs" viewBox="0 0 100 100"></svg><div class="bi" id="bi"></div></div></div>
+<div id="hint" class="hidden">👈 توپ را بکش 👉</div>
+<div id="msg"></div>
+<div id="flash"></div>
+
+<script>
+// ---------- images (offline: emoji + inline SVG) ----------
+const SWING='<svg viewBox="0 0 100 100"><path d="M10 95V12h80v83" stroke="#6d4c41" stroke-width="7" fill="none"/><path d="M38 12v52M62 12v52" stroke="#444" stroke-width="3"/><rect x="30" y="64" width="40" height="9" rx="4" fill="#e53935"/></svg>';
+const WHISTLE='<svg viewBox="0 0 100 100"><circle cx="38" cy="58" r="26" fill="#1e88e5" stroke="#0d47a1" stroke-width="4"/><circle cx="38" cy="58" r="9" fill="#fff"/><rect x="50" y="22" width="44" height="22" rx="8" fill="#1e88e5" stroke="#0d47a1" stroke-width="4"/><circle cx="14" cy="26" r="8" fill="none" stroke="#555" stroke-width="4"/></svg>';
+const EYE='<svg viewBox="0 0 100 100"><path d="M12 36Q50 6 88 34" stroke="#4e342e" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M16 68Q50 40 84 68Q50 94 16 68Z" fill="#fff" stroke="#333" stroke-width="3"/><circle cx="50" cy="67" r="12" fill="#6d4c41"/><circle cx="50" cy="67" r="6" fill="#000"/><circle cx="45" cy="62" r="3" fill="#fff"/></svg>';
+const ALM='<svg viewBox="0 0 100 100"><g transform="rotate(-28 36 55)"><path d="M36 8C56 24 62 52 50 84C47 90 25 90 22 84C10 52 16 24 36 8Z" fill="#c98f55" stroke="#7a4a1e" stroke-width="3"/><path d="M30 24q-6 24 0 52M40 20q4 30-2 60" stroke="#a06a35" stroke-width="2" fill="none"/><ellipse cx="28" cy="36" rx="4" ry="12" fill="#fff5" transform="rotate(10 28 36)"/></g><g transform="rotate(22 68 55)"><path d="M68 16C86 30 90 56 80 86C77 92 57 92 55 86C46 56 50 30 68 16Z" fill="#b87a42" stroke="#7a4a1e" stroke-width="3"/><path d="M62 30q-4 22 0 48M72 28q4 26-2 50" stroke="#946027" stroke-width="2" fill="none"/><ellipse cx="62" cy="42" rx="3.5" ry="10" fill="#fff4"/></g></svg>';
+const H1=[
+ {img:ALM,ok:'بادام',bad:'بادا'},
+ {img:SWING,ok:'تاب',bad:'تات'},
+ {img:'🍓',ok:'توت',bad:'توب'},
+ {img:EYE,ok:'اَبرو',bad:'اَبر'},
+ {img:'🌊',ok:'رود',bad:'دور'}];
+const H2=[
+ {img:WHISTLE,ok:'سوت',bad:'سود'},
+ {img:'💨',ok:'دود',bad:'بود'},
+ {img:'🧺',ok:'سَبَد',bad:'سَبَر'},
+ {img:'🥶',ok:'سَرد',bad:'سَرم'},
+ {img:'🐴',ok:'اَسب',bad:'اَست'},
+ {img:'✋',ok:'دَست',bad:'بَست'}];
+const praise=['آفرین! 👏','عالی بود! ⭐','گل شد! ⚽','دمت گرم! 🔥','فوق‌العاده! 🌟','قهرمانی! 💪'];
+const sadMsg=['اشکالی ندارد، دوباره امتحان کن 💪','نزدیک بود! دوباره شوت کن ⚽','دقت کن و دوباره بزن 😊'];
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+
+// ---------- sound (WebAudio, no files) ----------
+let ac;
+function ctx(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();}if(ac.state==='suspended')ac.resume();return ac}
+function tone(f,t,d,type='triangle',v=.25,f2){const a=ctx(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t);if(f2)o.frequency.linearRampToValueAtTime(f2,a.currentTime+t+d);g.gain.setValueAtTime(v,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+d)}
+function crowd(dur){const a=ctx(),n=a.sampleRate*dur,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1100;f.Q.value=.7;const g=a.createGain();g.gain.setValueAtTime(.01,a.currentTime);g.gain.linearRampToValueAtTime(.5,a.currentTime+.4);g.gain.linearRampToValueAtTime(.4,a.currentTime+dur-.6);g.gain.linearRampToValueAtTime(0,a.currentTime+dur);s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
+function sndWin(){crowd(2.4);[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.16,.3,'triangle',.22));tone(2600,0,.5,'sawtooth',.06,3200)}
+function sndBad(){[400,330,260,190].forEach((f,i)=>tone(f,i*.22,.35,'sawtooth',.2,f-40))}
+function sndKick(){tone(180,0,.15,'sine',.5,60)}
+function sndCup(){crowd(4);[523,659,784,1047,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.2,.4,'triangle',.22))}
+
+// ---------- ball & stadium ----------
+const $=id=>document.getElementById(id);
+function pent(cx,cy,r,rot){let p=[];for(let i=0;i<5;i++){const a=(rot+i*72-90)*Math.PI/180;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return p.join(' ')}
+(function(){let h='<defs><radialGradient id="bg1" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#eee"/><stop offset="1" stop-color="#b9b9b9"/></radialGradient><radialGradient id="bg2" cx=".5" cy=".5" r=".5"><stop offset=".7" stop-color="#0000"/><stop offset="1" stop-color="#0004"/></radialGradient><clipPath id="bc"><circle cx="50" cy="50" r="48"/></clipPath></defs><circle cx="50" cy="50" r="48" fill="url(#bg1)"/><g clip-path="url(#bc)" fill="#111" stroke="#111" stroke-width="1.5" stroke-linejoin="round">';
+for(let k=0;k<5;k++){const a=(k*72-90)*Math.PI/180;h+='<polygon points="'+pent(50+49*Math.cos(a),50+49*Math.sin(a),15,k*72+36)+'"/><line x1="'+(50+28*Math.cos(a)).toFixed(1)+'" y1="'+(50+28*Math.sin(a)).toFixed(1)+'" x2="'+(50+36*Math.cos(a)).toFixed(1)+'" y2="'+(50+36*Math.sin(a)).toFixed(1)+'"/>'}
+h+='</g><circle cx="50" cy="50" r="48" fill="url(#bg2)"/><circle cx="50" cy="50" r="48" fill="none" stroke="#222" stroke-width="2.5"/>';
+$('bs').innerHTML=h;
+const cols=['#e53935','#1e88e5','#fdd835','#43a047','#8e24aa','#fb8c00','#fff'],sk=['#ffdbb0','#e0a070','#a8744a','#7b4a2a'];let c='';
+for(let r=0;r<3;r++){c+='<div class="row">';for(let i=0;i<18;i++)c+='<div class="p" style="animation-delay:-'+(Math.random()*1.6).toFixed(2)+'s"><i style="background:'+sk[Math.random()*4|0]+'"></i><b style="background:'+cols[Math.random()*7|0]+'"></b></div>';c+='</div>'}
+$('crowd').innerHTML=c})();
+
+// ---------- game ----------
+let player='',half=0,idx=0,score=0,items=[],sides=[],busy=false;
+
+function mkSides(n){const a=[];for(let i=0;i<n;i++)a.push(i<n/2?0:1);if(n%2&&Math.random()<.5)a[n-1]=1;
+ for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){['start','half','end'].forEach(s=>$(s).classList.add('hidden'));if(id)$(id).classList.remove('hidden')}
+function gameUI(on){['hud','goals','player','ballWrap','guide','hint'].forEach(i=>$(i).classList.toggle('hidden',!on))}
+
+$('go').onclick=()=>{ctx();player=$('name').value.trim()||'قهرمان';$('pName').textContent='⚽ '+player;score=0;startHalf(1)};
+function startHalf(h){half=h;idx=0;items=h===1?H1:H2;sides=mkSides(items.length);gameUI(false);
+ $('halfT').textContent=h===1?'نیمه‌ی اول':'نیمه‌ی دوم';$('halfS').textContent=h===1?player+'، آماده‌ای؟':'آفرین '+player+'! نیمه‌ی دوم شروع می‌شود';
+ show('half')}
+$('halfB').onclick=()=>{ctx();show(null);gameUI(true);$('halfL').textContent=half===1?'نیمه‌ی اول':'نیمه‌ی دوم';$('sc').textContent='⭐ '+fa(score);load()};
+
+function load(){busy=false;const q=items[idx];
+ const ball=$('ball');ball.style.transition='none';ball.style.transform='';void ball.offsetWidth;ball.style.transition='';
+ $('bi').innerHTML=q.img;
+ const okLeft=sides[idx]===0;
+ $('gL').firstChild.textContent=okLeft?q.ok:q.bad;$('gR').firstChild.textContent=okLeft?q.bad:q.ok;
+ $('gL').dataset.ok=okLeft?1:0;$('gR').dataset.ok=okLeft?0:1;$('msg').textContent='';$('guide').classList.remove('dim');$('hint').classList.remove('hidden');place()}
+
+
+function place(){const b=$('ballWrap').getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+ [['gL','lnL'],['gR','lnR']].forEach(([g,l])=>{const r=$(g).getBoundingClientRect(),tx=r.left+r.width/2,ty=r.bottom-6,t=.8,sy=cy-b.height/2-4,e=$(l);
+  e.setAttribute('x1',cx);e.setAttribute('y1',sy);e.setAttribute('x2',cx+(tx-cx)*t);e.setAttribute('y2',sy+(ty-sy)*t)})}
+addEventListener('resize',place);
+
+// drag the ball with a finger
+let drag=null;const bw=$('ballWrap');
+bw.addEventListener('pointerdown',e=>{if(busy)return;ctx();drag={x:e.clientX,y:e.clientY};bw.setPointerCapture(e.pointerId);$('ball').style.transition='none';$('guide').classList.add('dim');$('hint').classList.add('hidden')});
+bw.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=Math.min(20,e.clientY-drag.y);$('ball').style.transform='translate('+dx+'px,'+dy+'px)'});
+function endDrag(e){if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag=null;const ball=$('ball');ball.style.transition='';
+ if(Math.abs(dx)>=45||dy<-110){busy=true;ctx();{const A=$('gL'),B=$('gR'),leftG=A.getBoundingClientRect().left<B.getBoundingClientRect().left?A:B,rightG=leftG===A?B:A;shoot(dx<0?leftG:rightG)}}
+ else{ball.style.transition='transform .3s';ball.style.transform='';$('guide').classList.remove('dim');$('hint').classList.remove('hidden')}}
+bw.addEventListener('pointerup',endDrag);bw.addEventListener('pointercancel',endDrag);
+
+function shoot(g){const ball=$('ball'),b=$('ballWrap').getBoundingClientRect(),r=g.getBoundingClientRect();
+ const dx=r.left+r.width/2-(b.left+b.width/2),dy=r.top+r.height*.6-(b.top+b.height/2);
+ sndKick();ball.style.transform=`translate(${dx}px,${dy}px) scale(.4) rotate(720deg)`;
+ setTimeout(()=>g.dataset.ok==='1'?good():bad(),800)}
+
+function good(){document.body.classList.add('cheer');setTimeout(()=>document.body.classList.remove('cheer'),2600);score++;$('sc').textContent='⭐ '+fa(score);sndWin();
+ $('msg').style.color='#ffeb3b';$('msg').textContent=praise[Math.random()*praise.length|0];
+ const E=['🎉','⚽','⭐','🎊','💛','🏆','✨'];
+ for(let i=0;i<45;i++){const c=document.createElement('div');c.className='conf';c.textContent=E[i%E.length];c.style.left=Math.random()*100+'%';c.style.animationDelay=Math.random()*.8+'s';c.style.fontSize=(18+Math.random()*22)+'px';document.body.appendChild(c);setTimeout(()=>c.remove(),3500)}
+ setTimeout(()=>{idx++;if(idx<items.length)load();else if(half===1)startHalf(2);else finish()},2600)}
+
+function bad(){sndBad();const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
+ $('msg').style.color='#fff';$('msg').textContent=sadMsg[Math.random()*sadMsg.length|0];
+ document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),450);
+ setTimeout(()=>{$('msg').textContent='';load()},1800)}
+
+function finish(){document.body.classList.add('cheer');gameUI(false);show('end');sndCup();
+ $('endT').textContent='🏆 '+player+' قهرمان شد! 🏆';
+ const M=['تو بهترین بازیکن مدرسه‌ای! ⭐','تو باهوش و تلاشگری! 💪','هر روز بهتر و بهتر می‌شوی! 🌟','ما به تو افتخار می‌کنیم! 👏'];
+ let i=0;$('endM').textContent=M[0];clearInterval(window.mt);window.mt=setInterval(()=>{i=(i+1)%M.length;$('endM').textContent=M[i]},2200);
+ const E=['🎉','⚽','⭐','🎊','🏆','✨'];
+ for(let k=0;k<70;k++){const c=document.createElement('div');c.className='conf';c.textContent=E[k%E.length];c.style.left=Math.random()*100+'%';c.style.animationDelay=Math.random()*3+'s';c.style.zIndex=30;document.body.appendChild(c);setTimeout(()=>c.remove(),6500)}}
+$('again').onclick=()=>{document.body.classList.remove('cheer');clearInterval(window.mt);ctx();score=0;startHalf(1)};
+</script>
+</body>
+</html>
